@@ -1,0 +1,808 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII public campus profile for a user",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collegeName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "staff", "college_admin", "club_coordinator", "transport_admin"]
+        },
+        "requestedRole": {
+          "type": "string",
+          "enum": ["student", "staff", "college_admin", "club_coordinator", "transport_admin"]
+        },
+        "registerNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "designation": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["verified", "pending"]
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "collegeId", "collegeName", "role", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII and private account preferences for a user",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "savedEventIds": {
+          "type": "array"
+        },
+        "likedEventIds": {
+          "type": "array"
+        },
+        "followedClubIds": {
+          "type": "array"
+        },
+        "favoriteBusRouteIds": {
+          "type": "array"
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "accentColor": {
+          "type": "string",
+          "enum": ["indigo", "emerald", "amber", "rose"]
+        },
+        "fontSize": {
+          "type": "string",
+          "enum": ["compact", "default", "large"]
+        },
+        "highContrast": {
+          "type": "boolean"
+        },
+        "homeLayout": {
+          "type": "string",
+          "enum": ["balanced", "focus_lumi", "commute_first"]
+        },
+        "dndEnabled": {
+          "type": "boolean"
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "batterySaver": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "savedEventIds", "likedEventIds", "followedClubIds", "favoriteBusRouteIds", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted role assignment record for college, club, and transport administrators",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff", "college_admin", "club_coordinator", "transport_admin"]
+        },
+        "assignedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "assignedByUid", "createdAt"]
+    },
+    "College": {
+      "title": "College",
+      "description": "Participating smart campus institution",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "shortName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "studentCount": {
+          "type": "number"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "shortName", "city", "verified", "updatedAt"]
+    },
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "DCCE campus event listing with verification status",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collegeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Hackathons", "Symposiums", "Workshops", "Seminars", "Technical", "Cultural", "Sports", "Competitions"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "time": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2000
+        },
+        "posterUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "organizerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "organizerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "registrationLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "collegeId", "collegeName", "category", "date", "time", "venue", "description", "organizerName", "organizerUid", "approvalStatus", "likesCount", "updatedAt"]
+    },
+    "Club": {
+      "title": "Club",
+      "description": "DCCE student club profile",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collegeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Coding", "Robotics", "Photography", "Music", "Dance", "Sports", "Environment", "Entrepreneurship"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "coordinatorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "coordinatorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "memberCount": {
+          "type": "number"
+        },
+        "latestAnnouncement": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "activities": {
+          "type": "array"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "collegeId", "collegeName", "category", "description", "coordinatorName", "coordinatorUid", "memberCount", "verified", "updatedAt"]
+    },
+    "BusRoute": {
+      "title": "BusRoute",
+      "description": "Campus shuttle route with departure/arrival timings, individual stop timings, coordinates, and live/simulated status",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "routeNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "departureTime": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "arrivalTime": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "stops": {
+          "type": "array"
+        },
+        "stopTimings": {
+          "type": "array"
+        },
+        "scheduleTimes": {
+          "type": "array"
+        },
+        "nextArrivalMinutes": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["on_time", "delayed", "rerouted"]
+        },
+        "delayMinutes": {
+          "type": "number"
+        },
+        "currentLocationLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "alternativeRouteNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "distanceKm": {
+          "type": "number"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "isSimulated": {
+          "type": "boolean"
+        },
+        "gpsTrackingMode": {
+          "type": "string",
+          "enum": ["simulated", "device_gps"]
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "routeNumber", "name", "collegeId", "origin", "destination", "stops", "scheduleTimes", "nextArrivalMinutes", "status", "delayMinutes", "currentLocationLabel", "distanceKm", "isSimulated", "updatedByUid", "updatedAt"]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Campus community feed post or official announcement",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["student", "staff", "college_admin", "club_coordinator", "transport_admin"]
+        },
+        "collegeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "content": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 2500
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "postType": {
+          "type": "string",
+          "enum": ["discussion", "announcement", "event_share"]
+        },
+        "isOfficial": {
+          "type": "boolean"
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "flagged", "removed"]
+        },
+        "likesCount": {
+          "type": "number"
+        },
+        "commentsCount": {
+          "type": "number"
+        },
+        "reportedByCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "authorUid", "authorName", "authorRole", "collegeName", "title", "content", "postType", "isOfficial", "approvalStatus", "likesCount", "commentsCount", "reportedByCount", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment or reply on a campus community post",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "postId", "authorUid", "authorName", "content", "createdAt"]
+    },
+    "UserReminder": {
+      "title": "UserReminder",
+      "description": "Personal reminder created manually or by Lumi AI",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "type": {
+          "type": "string",
+          "enum": ["event", "bus", "club", "custom", "lumi"]
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "remindAt": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 40
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "high"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "triggered": {
+          "type": "boolean"
+        },
+        "createdByLumi": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "type", "remindAt", "priority", "completed", "createdByLumi", "createdAt"]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Personalized notification item for campus alerts",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "category": {
+          "type": "string",
+          "enum": ["bus", "event", "club", "announcement", "community", "lumi"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "medium", "normal", "high"]
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "title", "message", "category", "priority", "read", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Moderation report filed against a community post",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "reporterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "dismissed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "postId", "reporterUid", "reason", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable record of administrative and Lumi AI verified actions",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "actorRole": {
+          "type": "string",
+          "enum": ["student", "staff", "college_admin", "club_coordinator", "transport_admin"]
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "targetType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "targetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "source": {
+          "type": "string",
+          "enum": ["ui", "lumi_agent"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "actorUid", "actorRole", "action", "targetType", "targetId", "source", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users_public/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public campus profiles without PII"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated user PII, saved items, and personalization preferences"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Role registry for college admins, club coordinators, and transport admins"
+    },
+    "/colleges/{collegeId}": {
+      "schema": { "$ref": "#/entities/College" },
+      "description": "Dhaanish Chennai College of Engineering campus directory record"
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CampusEvent" },
+      "description": "DCCE campus events with admin approval workflow"
+    },
+    "/clubs/{clubId}": {
+      "schema": { "$ref": "#/entities/Club" },
+      "description": "DCCE student clubs managed by coordinators and admins"
+    },
+    "/bus_routes/{routeId}": {
+      "schema": { "$ref": "#/entities/BusRoute" },
+      "description": "DCCE Transport Department bus routes, stops, individual stop timings, coordinates, and live/simulated status"
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Campus social feed posts and official announcements"
+    },
+    "/community_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on community posts"
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/UserReminder" },
+      "description": "Personal user reminders and Lumi AI scheduled reminders"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "User notification inbox"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Moderation reports for community posts"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable administrative and AI agent audit logs"
+    }
+  }
+}
